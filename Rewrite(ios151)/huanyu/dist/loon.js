@@ -14,7 +14,7 @@ if (match) {
   var orig = $request.headers || {};
   for (var k in orig) {
     var lk = k.toLowerCase();
-    if (lk !== "host" && lk !== "content-length") {
+    if (lk !== "host" && lk !== "content-length" && lk !== "accept-encoding") {
       headers[k] = orig[k];
     }
   }
