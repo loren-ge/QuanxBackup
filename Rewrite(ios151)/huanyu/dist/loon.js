@@ -22,6 +22,8 @@ if (match) {
   // 将客户端原始访问域名告知 Worker，供其动态识别目标站点
   headers["X-Original-Host"] = originalHost;
   headers["X-Forwarded-Host"] = originalHost;
+  // 请求未压缩的响应，确保 HTML 字节替换可以工作
+  headers["Accept-Encoding"] = "identity";
 
   var options = {
     url: targetUrl,
