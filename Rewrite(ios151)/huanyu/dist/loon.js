@@ -58,9 +58,9 @@ if (match) {
     if (originalHost && originalHost.toLowerCase() !== "hyxq05.com") {
       for (var oh in out) {
         if (/^(link|location)$/i.test(oh) && typeof out[oh] === "string") {
-          out[oh] = out[oh].replace(/https?:\\/\\/hyxq05\\.com/ig, function (v) {
-            return v.replace(/hyxq05\\.com/ig, originalHost);
-          }).replace(/(^|[<@;= ])hyxq05\\.com/ig, function (v, p) {
+          out[oh] = out[oh].replace(/https?:\/\/hyxq05\.com/ig, function (v) {
+            return v.replace(/hyxq05\.com/ig, originalHost);
+          }).replace(/(^|[<@;= ])hyxq05\.com/ig, function (v, p) {
             return p + originalHost;
           });
         }
