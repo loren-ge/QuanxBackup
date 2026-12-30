@@ -8,6 +8,7 @@ var method = ($request.method || "GET").toLowerCase();
 var match = url.match(/^https?:\/\/([^/?#]+)(\/[^?#]*)?(\?.*)?/);
 
 if (match) {
+  var originalHost = match[1];
   var targetUrl = WORKER + (match[2] || "/") + (match[3] || "");
   var headers = {};
   var orig = $request.headers || {};
@@ -17,6 +18,10 @@ if (match) {
       headers[k] = orig[k];
     }
   }
+
+  // 将客户端原始访问域名告知 Worker，供其动态识别目标站点
+  headers["X-Original-Host"] = originalHost;
+  headers["X-Forwarded-Host"] = originalHost;
 
   var options = {
     url: targetUrl,
