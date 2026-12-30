@@ -1,0 +1,9 @@
+#!name = 夜未央
+#!desc = 夜未央响应增强
+#!author = MilesLabPro
+
+[Script]
+http-response ^https:\/\/miniapp2\.52ywy\.com\/(ywyminiappbot\/(getLatest|getLatestAll|getCategoryVideos|getSearch|series|movies|tv|av|getbloger)|player\/getPlayer)(\?|$) script-path=https://raw.githubusercontent.com/MilesLabPro/Rewrite-ios151/refs/heads/main/52ywy.js,timeout=30,requires-body=true,tag=夜未央,enable=true
+
+[MITM]
+hostname = miniapp2.52ywy.com
